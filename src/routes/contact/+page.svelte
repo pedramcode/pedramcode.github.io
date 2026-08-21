@@ -185,7 +185,7 @@
 					<!-- Primary CTA -->
 
 					<a
-						href="mailto:your@email.com"
+						href="mailto:dev.dehghanpour@email.com"
 						class="
 							group
 							mt-9
