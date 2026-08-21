@@ -1,4 +1,5 @@
 <section
+	aria-labelledby="purpose-heading"
 	class="
 		relative
 		overflow-hidden
@@ -7,7 +8,7 @@
 		bg-[var(--primary-color)]
 	"
 >
-	<!-- Subtle architectural background -->
+	<!-- Decorative background; intentionally hidden from assistive technology -->
 	<div
 		class="
 			pointer-events-none
@@ -53,7 +54,7 @@
 			lg:py-40
 		"
 	>
-		<!-- Small identity marker -->
+		<!-- Section identity -->
 
 		<div class="mb-16 flex items-center gap-4 sm:mb-20">
 			<span
@@ -63,6 +64,7 @@
 					bg-[var(--secondary-color)]
 					sm:w-16
 				"
+				aria-hidden="true"
 			></span>
 
 			<span
@@ -78,10 +80,11 @@
 			</span>
 		</div>
 
-		<!-- Monumental statement -->
+		<!-- Main statement -->
 
 		<div class="max-w-6xl">
 			<h2
+				id="purpose-heading"
 				class="
 					m-0
 					text-[clamp(2.75rem,7vw,7rem)]
@@ -118,11 +121,11 @@
 				h-px
 				w-full
 				bg-[var(--neutral-color)]/10
-				sm:my-20
 			"
+			aria-hidden="true"
 		></div>
 
-		<!-- Philosophy -->
+		<!-- Professional philosophy -->
 
 		<div
 			class="
@@ -150,7 +153,7 @@
 				</p>
 			</div>
 
-			<!-- Main text -->
+			<!-- Main narrative -->
 
 			<div class="max-w-4xl">
 				<p
@@ -171,7 +174,7 @@
 					the foundations one problem at a time. Since then, I have
 					worked on everything from small focused systems to large,
 					complex products—and eventually found myself leading teams
-					and carrying responsibility far beyond the code itself.
+					and taking responsibility far beyond the code itself.
 				</p>
 
 				<p
@@ -184,12 +187,13 @@
 						sm:leading-10
 					"
 				>
-					That journey changed the way I see engineering.
-					<span class="text-[var(--neutral-color)]">
-						Software is not the destination.
-					</span>
-					It is a means of solving problems, enabling people, and
-					turning knowledge into something useful in the real world.
+					That journey changed the way I see
+					<strong class="font-medium text-[var(--neutral-color)]">
+						software engineering.
+					</strong>
+					Software is not the destination. It is a means of solving
+					problems, enabling people, and turning technical expertise
+					into something useful in the real world.
 				</p>
 
 				<p
@@ -206,14 +210,14 @@
 					things I have learned, the systems I have built, and the
 					teams I have led should not remain achievements on a
 					resume. They should become
-					<span class="text-[var(--neutral-color)]">
+					<strong class="font-medium text-[var(--neutral-color)]">
 						something that helps people.
-					</span>
+					</strong>
 				</p>
 			</div>
 		</div>
 
-		<!-- Manifesto -->
+		<!-- Personal manifesto -->
 
 		<div
 			class="
@@ -279,6 +283,7 @@
 						w-10
 						bg-[var(--secondary-color)]
 					"
+					aria-hidden="true"
 				></span>
 
 				<span
