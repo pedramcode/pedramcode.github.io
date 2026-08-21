@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { tick } from 'svelte';
 	import { fade } from 'svelte/transition';
+	import { page } from '$app/state';
+
 	import favicon from '$lib/assets/logo.png';
 
 	let menuOpen = $state(false);
@@ -8,11 +10,36 @@
 
 	const navigation = [
 		{ number: '01', label: 'Home', href: '/' },
-		{ number: '02', label: 'Projects', href: '/' },
-		{ number: '03', label: 'Biography', href: '/' },
-		{ number: '04', label: 'Contact', href: '/' }
+		{ number: '02', label: 'Skills', href: '/skills' },
+		{ number: '03', label: 'Experience', href: '/experience' },
+		{ number: '04', label: 'Contact', href: '/contact' }
 	];
 
+	/**
+	 * Determines which navigation item represents the current route.
+	 *
+	 * The home route needs an exact match because every other pathname
+	 * also begins with "/".
+	 */
+	function isActive(href: string): boolean {
+		const pathname = page.url.pathname;
+
+		if (href === '/') {
+			return pathname === '/';
+		}
+
+		// Remove hash because hashes do not represent a different route.
+		const path = href.split('#')[0];
+
+		return pathname === path;
+	}
+
+	/**
+	 * Prevent the document behind the mobile navigation from scrolling.
+	 *
+	 * The scrollbar width is compensated for so opening the menu does not
+	 * cause the navbar/content to jump horizontally.
+	 */
 	function lockBodyScroll(): void {
 		if (typeof document === 'undefined') return;
 
@@ -26,6 +53,9 @@
 		}
 	}
 
+	/**
+	 * Restore normal document scrolling.
+	 */
 	function unlockBodyScroll(): void {
 		if (typeof document === 'undefined') return;
 
@@ -33,6 +63,9 @@
 		document.body.style.paddingRight = '';
 	}
 
+	/**
+	 * Open the mobile navigation and move keyboard focus into it.
+	 */
 	async function openMenu(): Promise<void> {
 		menuOpen = true;
 
@@ -40,14 +73,16 @@
 
 		await tick();
 
-		// Focus the first navigation item for keyboard users.
 		const firstLink = document.querySelector<HTMLAnchorElement>(
-			'#mobile-navigation nav a'
+			'#mobile-navigation a'
 		);
 
 		firstLink?.focus();
 	}
 
+	/**
+	 * Close the mobile navigation and return focus to the menu button.
+	 */
 	async function closeMenu(): Promise<void> {
 		menuOpen = false;
 
@@ -66,6 +101,11 @@
 		}
 	}
 
+	/**
+	 * Keyboard accessibility:
+	 * - Escape closes the menu.
+	 * - Tab is trapped inside the mobile navigation.
+	 */
 	function handleKeydown(event: KeyboardEvent): void {
 		if (!menuOpen) return;
 
@@ -99,6 +139,9 @@
 		}
 	}
 
+	/**
+	 * Always restore body scrolling if this component is destroyed.
+	 */
 	$effect(() => {
 		return () => {
 			unlockBodyScroll();
@@ -119,7 +162,9 @@
 		top-0
 		z-[100]
 		w-full
-		bg-[rgba(44,44,44,0.96)]
+		border-b
+		border-[rgba(243,244,244,0.07)]
+		bg-[rgba(44,44,44,0.94)]
 		backdrop-blur-xl
 	"
 >
@@ -172,9 +217,10 @@
 					border
 					border-[rgba(243,244,244,0.12)]
 					bg-[rgba(243,244,244,0.03)]
-					transition-colors
-					duration-200
-					group-hover:border-[rgba(243,244,244,0.25)]
+					transition-all
+					duration-300
+					group-hover:border-[rgba(243,244,244,0.28)]
+					group-hover:bg-[rgba(243,244,244,0.06)]
 					sm:h-11
 					sm:w-11
 				"
@@ -182,7 +228,15 @@
 				<img
 					src={favicon}
 					alt=""
-					class="h-7 w-auto object-contain sm:h-8"
+					class="
+						h-7
+						w-auto
+						object-contain
+						transition-transform
+						duration-300
+						group-hover:scale-105
+						sm:h-8
+					"
 				/>
 			</div>
 
@@ -217,11 +271,13 @@
 				md:flex
 			"
 		>
-			{#each navigation as item, i}
+			{#each navigation as item}
+				{@const active = isActive(item.href)}
+
 				<li class="relative">
 					<a
 						href={item.href}
-						aria-current={i === 0 ? 'page' : undefined}
+						aria-current={active ? 'page' : undefined}
 						class="
 							group
 							relative
@@ -240,9 +296,9 @@
 							lg:px-4
 							lg:text-[0.72rem]
 
-							{ i === 0
+							{active
 								? 'text-[var(--neutral-color)]'
-								: 'text-[rgba(243,244,244,0.48)] hover:text-[var(--neutral-color)]' }
+								: 'text-[rgba(243,244,244,0.45)] hover:text-[var(--neutral-color)]'}
 						"
 					>
 						<span
@@ -250,10 +306,12 @@
 								text-[0.55rem]
 								font-medium
 								tracking-normal
+								transition-colors
+								duration-200
 
-								{ i === 0
+								{active
 									? 'text-[var(--secondary-color)]'
-									: 'text-[rgba(243,244,244,0.22)] group-hover:text-[var(--secondary-color)]' }
+									: 'text-[rgba(243,244,244,0.2)] group-hover:text-[var(--secondary-color)]'}
 							"
 						>
 							{item.number}
@@ -261,6 +319,7 @@
 
 						<span>{item.label}</span>
 
+						<!-- Active indicator -->
 						<span
 							class="
 								absolute
@@ -271,13 +330,13 @@
 								origin-left
 								bg-[var(--secondary-color)]
 								transition-transform
-								duration-200
+								duration-300
 								lg:left-4
 								lg:right-4
 
-								{ i === 0
+								{active
 									? 'scale-x-100'
-									: 'scale-x-0 group-hover:scale-x-100' }
+									: 'scale-x-0 group-hover:scale-x-100'}
 							"
 						></span>
 					</a>
@@ -305,13 +364,15 @@
 				shrink-0
 				items-center
 				justify-center
+				rounded-sm
 				border
-				border-[rgba(243,244,244,0.14)]
+				border-[rgba(243,244,244,0.12)]
 				bg-transparent
 				p-0
-				transition-colors
+				transition-all
 				duration-200
 				hover:border-[rgba(243,244,244,0.3)]
+				hover:bg-[rgba(243,244,244,0.04)]
 				focus-visible:outline
 				focus-visible:outline-2
 				focus-visible:outline-offset-2
@@ -319,7 +380,7 @@
 				md:hidden
 			"
 		>
-			<!-- Top / first line -->
+			<!-- First line -->
 			<span
 				class="
 					pointer-events-none
@@ -340,7 +401,7 @@
 				"
 			></span>
 
-			<!-- Bottom / second line -->
+			<!-- Second line -->
 			<span
 				class="
 					pointer-events-none
@@ -365,16 +426,13 @@
 </header>
 
 <!-- =========================================================
-     MOBILE MENU
+     MOBILE NAVIGATION
 
-     The menu begins BELOW the navbar.
-
-     This is important:
-     - navbar remains visible
-     - hamburger remains clickable
-     - hamburger becomes X
-     - menu is the only scroll container
-     - document underneath cannot scroll
+     Important:
+     - Starts below the fixed navbar.
+     - Navbar remains visible.
+     - Only this area scrolls.
+     - Body scrolling is disabled while open.
      ========================================================= -->
 
 {#if menuOpen}
@@ -397,13 +455,13 @@
 		"
 		in:fade={{ duration: 180 }}
 	>
-		<!-- Subtle background detail -->
+		<!-- Background decoration -->
 		<div
 			class="
 				pointer-events-none
 				absolute
 				inset-0
-				bg-[radial-gradient(circle_at_top_right,rgba(133,57,83,0.12),transparent_40%)]
+				bg-[radial-gradient(circle_at_top_right,rgba(133,57,83,0.13),transparent_42%)]
 			"
 		></div>
 
@@ -423,9 +481,7 @@
 				sm:pt-10
 			"
 		>
-			<!-- =================================================
-			     LABEL
-			     ================================================= -->
+			<!-- Label -->
 
 			<div class="mb-8 shrink-0 sm:mb-12">
 				<div class="flex items-center gap-3">
@@ -450,13 +506,13 @@
 				</div>
 			</div>
 
-			<!-- =================================================
-			     LINKS
-			     ================================================= -->
+			<!-- Mobile links -->
 
 			<nav aria-label="Mobile navigation">
 				<ul class="m-0 flex list-none flex-col p-0">
-					{#each navigation as item, i}
+					{#each navigation as item}
+						{@const active = isActive(item.href)}
+
 						<li
 							class="
 								border-b
@@ -466,6 +522,7 @@
 						>
 							<a
 								href={item.href}
+								aria-current={active ? 'page' : undefined}
 								onclick={closeMenu}
 								class="
 									group
@@ -476,30 +533,36 @@
 									py-4
 									text-[var(--neutral-color)]
 									no-underline
-									transition-opacity
+									transition-all
 									duration-200
 									sm:min-h-[6rem]
 									sm:gap-7
 
-									{ i === 0
+									{active
 										? 'opacity-100'
-										: 'opacity-55 hover:opacity-100' }
+										: 'opacity-45 hover:opacity-100'}
 								"
 							>
+								<!-- Number -->
+
 								<span
 									class="
 										w-7
 										shrink-0
 										text-[0.62rem]
 										font-medium
+										transition-colors
+										duration-200
 
-										{ i === 0
+										{active
 											? 'text-[var(--secondary-color)]'
-											: 'text-[rgba(243,244,244,0.25)] group-hover:text-[var(--secondary-color)]' }
+											: 'text-[rgba(243,244,244,0.2)] group-hover:text-[var(--secondary-color)]'}
 									"
 								>
 									{item.number}
 								</span>
+
+								<!-- Label + arrow -->
 
 								<span
 									class="
@@ -526,11 +589,12 @@
 											pr-1
 											text-xl
 											font-light
-											opacity-0
 											transition-all
-											duration-200
-											group-hover:translate-x-1
-											group-hover:opacity-100
+											duration-300
+
+											{active
+												? 'translate-x-1 opacity-100 text-[var(--secondary-color)]'
+												: 'opacity-0 group-hover:translate-x-1 group-hover:opacity-100'}
 										"
 										aria-hidden="true"
 									>
@@ -543,9 +607,7 @@
 				</ul>
 			</nav>
 
-			<!-- =================================================
-			     FOOTER
-			     ================================================= -->
+			<!-- Footer -->
 
 			<footer
 				class="
