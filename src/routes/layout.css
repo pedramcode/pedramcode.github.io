@@ -1,0 +1,42 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/typography';
+
+@font-face {
+    font-family: oswald;
+    src: url('$lib/assets/fonts/oswald.ttf') format('truetype');
+}
+
+:root {
+    --primary-color: #2C2C2C;
+    --secondary-color: #853953;
+    --accent-color: #612D53;
+    --neutral-color: #F3F4F4;
+
+    --standard-font-size: 15px;
+}
+
+* {
+    font-family: oswald;
+}
+
+html,
+body {
+    width: 100%;
+    max-width: 100%;
+
+    overflow-x: clip;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    flex-direction: column;
+
+    background-color: var(--primary-color);
+
+    font-size: var(--standard-font-size);
+}
+
