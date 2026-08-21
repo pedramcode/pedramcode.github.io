@@ -3,7 +3,7 @@
 		{
 			label: 'Email',
 			value: 'Get in touch',
-			href: 'mailto:your@email.com',
+			href: 'mailto:dev.dehghanpour@email.com',
 			icon: 'mail'
 		},
 		{
@@ -15,7 +15,7 @@
 		{
 			label: 'LinkedIn',
 			value: 'Connect professionally',
-			href: 'https://www.linkedin.com/',
+			href: 'https://www.linkedin.com/in/pedram-dehghanpour/',
 			icon: 'linkedin'
 		}
 	];
