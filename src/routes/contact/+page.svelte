@@ -19,6 +19,40 @@
 			icon: 'linkedin'
 		}
 	];
+
+	let formStatus = $state<'idle' | 'submitting' | 'success' | 'error'>('idle');
+	let formMessage = $state('');
+
+	async function handleSubmit(event: SubmitEvent) {
+		event.preventDefault();
+
+		const form = event.currentTarget as HTMLFormElement;
+
+		formStatus = 'submitting';
+		formMessage = '';
+
+		try {
+			const response = await fetch('https://splitforms.com/api/submit', {
+				method: 'POST',
+				headers: { Accept: 'application/json' },
+				body: new FormData(form)
+			});
+
+			const data = await response.json();
+
+			if (data.success) {
+				form.reset();
+				formStatus = 'success';
+				formMessage = 'Message received! I will get back to you soon.';
+			} else {
+				formStatus = 'error';
+				formMessage = data.message || 'Something went wrong. Please try again.';
+			}
+		} catch {
+			formStatus = 'error';
+			formMessage = 'Network error. Please try again.';
+		}
+	}
 </script>
 
 <section
@@ -188,6 +222,7 @@
 						action="https://splitforms.com/api/submit"
 						method="POST"
 						class="mt-9 max-w-lg space-y-5"
+						onsubmit={handleSubmit}
 					>
 						<input
 							type="hidden"
@@ -333,8 +368,29 @@
 							autocomplete="off"
 						/>
 
+						{#if formMessage}
+							<div
+								role="status"
+								aria-live="polite"
+								class="
+									rounded-xl
+									border
+									px-4
+									py-3
+									text-sm
+									leading-6
+									{formStatus === 'success'
+									? 'border-[var(--secondary-color)]/30 bg-[var(--secondary-color)]/10 text-[var(--neutral-color)]/80'
+									: 'border-red-400/20 bg-red-400/5 text-[var(--neutral-color)]/70'}
+								"
+							>
+								{formMessage}
+							</div>
+						{/if}
+
 						<button
 							type="submit"
+							disabled={formStatus === 'submitting'}
 							class="
 								group
 								inline-flex
@@ -349,16 +405,18 @@
 								text-[var(--neutral-color)]
 								transition-all
 								duration-300
-								hover:-translate-y-0.5
-								hover:bg-[var(--secondary-color)]/90
-								hover:shadow-[0_12px_40px_rgba(133,57,83,0.22)]
+								enabled:hover:-translate-y-0.5
+								enabled:hover:bg-[var(--secondary-color)]/90
+								enabled:hover:shadow-[0_12px_40px_rgba(133,57,83,0.22)]
+								disabled:cursor-not-allowed
+								disabled:opacity-60
 								focus-visible:outline
 								focus-visible:outline-2
 								focus-visible:outline-offset-4
 								focus-visible:outline-[var(--secondary-color)]
 							"
 						>
-							<span>Send</span>
+							<span>{formStatus === 'submitting' ? 'Sending…' : 'Send'}</span>
 
 							<span
 								class="
