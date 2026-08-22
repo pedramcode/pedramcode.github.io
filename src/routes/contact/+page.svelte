@@ -182,48 +182,223 @@
 						architecture, backend engineering, and new ideas.
 					</p>
 
-					<!-- Primary CTA -->
+					<!-- Contact form -->
 
-					<a
-						href="mailto:dev.dehghanpour@email.com"
-						class="
-							group
-							mt-9
-							inline-flex
-							items-center
-							gap-4
-							rounded-xl
-							bg-[var(--secondary-color)]
-							px-6
-							py-4
-							text-sm
-							font-semibold
-							text-[var(--neutral-color)]
-							no-underline
-							transition-all
-							duration-300
-							hover:-translate-y-0.5
-							hover:bg-[var(--secondary-color)]/90
-							hover:shadow-[0_12px_40px_rgba(133,57,83,0.22)]
-							focus-visible:outline
-							focus-visible:outline-2
-							focus-visible:outline-offset-4
-							focus-visible:outline-[var(--secondary-color)]
-						"
+					<form
+						action="https://splitforms.com/api/submit"
+						method="POST"
+						class="mt-9 max-w-lg space-y-5"
 					>
-						<span>Start a conversation</span>
+						<input
+							type="hidden"
+							name="access_key"
+							value="0f0c00dee0844496ae2c553d6fe7deb2"
+						/>
+						<input type="hidden" name="subject" value="New contact form submission" />
 
-						<span
+						<div>
+							<label
+								for="name"
+								class="
+									mb-2
+									block
+									text-[10px]
+									font-semibold
+									tracking-[0.15em]
+									text-[var(--neutral-color)]/45
+									uppercase
+								"
+							>
+								Your name *
+							</label>
+							<input
+								id="name"
+								type="text"
+								name="name"
+								placeholder="Jane Builder"
+								required
+								class="
+									w-full
+									rounded-xl
+									border
+									border-[var(--neutral-color)]/10
+									bg-[var(--neutral-color)]/[0.025]
+									px-4
+									py-3
+									text-sm
+									text-[var(--neutral-color)]
+									placeholder:text-[var(--neutral-color)]/25
+									outline-none
+									transition-all
+									duration-200
+									focus:border-[var(--secondary-color)]/40
+									focus:ring-2
+									focus:ring-[var(--secondary-color)]/15
+								"
+							/>
+						</div>
+
+						<div>
+							<label
+								for="email"
+								class="
+									mb-2
+									block
+									text-[10px]
+									font-semibold
+									tracking-[0.15em]
+									text-[var(--neutral-color)]/45
+									uppercase
+								"
+							>
+								Email *
+							</label>
+							<input
+								id="email"
+								type="email"
+								name="email"
+								placeholder="jane@example.com"
+								required
+								class="
+									w-full
+									rounded-xl
+									border
+									border-[var(--neutral-color)]/10
+									bg-[var(--neutral-color)]/[0.025]
+									px-4
+									py-3
+									text-sm
+									text-[var(--neutral-color)]
+									placeholder:text-[var(--neutral-color)]/25
+									outline-none
+									transition-all
+									duration-200
+									focus:border-[var(--secondary-color)]/40
+									focus:ring-2
+									focus:ring-[var(--secondary-color)]/15
+								"
+							/>
+						</div>
+
+						<div>
+							<label
+								for="message"
+								class="
+									mb-2
+									block
+									text-[10px]
+									font-semibold
+									tracking-[0.15em]
+									text-[var(--neutral-color)]/45
+									uppercase
+								"
+							>
+								Message *
+							</label>
+							<textarea
+								id="message"
+								name="message"
+								placeholder="What's on your mind?"
+								required
+								rows="5"
+								class="
+									w-full
+									resize-y
+									rounded-xl
+									border
+									border-[var(--neutral-color)]/10
+									bg-[var(--neutral-color)]/[0.025]
+									px-4
+									py-3
+									text-sm
+									leading-6
+									text-[var(--neutral-color)]
+									placeholder:text-[var(--neutral-color)]/25
+									outline-none
+									transition-all
+									duration-200
+									focus:border-[var(--secondary-color)]/40
+									focus:ring-2
+									focus:ring-[var(--secondary-color)]/15
+								"
+							></textarea>
+						</div>
+
+						<!-- honeypot — bots fill every field -->
+						<input
+							type="checkbox"
+							name="botcheck"
+							class="hidden"
+							tabindex="-1"
+							autocomplete="off"
+						/>
+
+						<button
+							type="submit"
 							class="
-								text-lg
-								transition-transform
+								group
+								inline-flex
+								items-center
+								gap-4
+								rounded-xl
+								bg-[var(--secondary-color)]
+								px-6
+								py-4
+								text-sm
+								font-semibold
+								text-[var(--neutral-color)]
+								transition-all
 								duration-300
-								group-hover:translate-x-1
+								hover:-translate-y-0.5
+								hover:bg-[var(--secondary-color)]/90
+								hover:shadow-[0_12px_40px_rgba(133,57,83,0.22)]
+								focus-visible:outline
+								focus-visible:outline-2
+								focus-visible:outline-offset-4
+								focus-visible:outline-[var(--secondary-color)]
 							"
 						>
-							→
-						</span>
-					</a>
+							<span>Send</span>
+
+							<span
+								class="
+									text-lg
+									transition-transform
+									duration-300
+									group-hover:translate-x-1
+								"
+							>
+								→
+							</span>
+						</button>
+					</form>
+
+					<p
+						class="
+							splitforms-attribution
+							mt-3
+							max-w-lg
+							text-right
+							text-[11px]
+							text-[var(--neutral-color)]/25
+						"
+					>
+						Powered by
+						<a
+							href="https://splitforms.com"
+							target="_blank"
+							rel="sponsored noopener"
+							class="
+								text-[var(--neutral-color)]/25
+								no-underline
+								transition-colors
+								duration-200
+								hover:text-[var(--neutral-color)]/40
+							"
+						>
+							splitforms
+						</a>
+					</p>
 				</div>
 
 				<!-- =================================================
