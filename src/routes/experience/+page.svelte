@@ -126,7 +126,7 @@
 		}
 	];
 
-	let expandedIndex: number | null = null;
+	let expandedIndex = $state<number | null>(null);
 
 	function toggle(index: number) {
 		expandedIndex = expandedIndex === index ? null : index;
