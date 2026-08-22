@@ -1,13 +1,16 @@
-// See https://svelte.dev/docs/kit/types#app.d.ts
-// for information about these interfaces
+/// <reference types="@sveltejs/kit" />
+
 declare global {
-	namespace App {
-		// interface Error {}
-		// interface Locals {}
-		// interface PageData {}
-		// interface PageState {}
-		// interface Platform {}
-	}
+	namespace App {}
+}
+
+declare module '*.md' {
+	import type { Component } from 'svelte';
+	import type { PostFrontmatter } from '$lib/blog/types';
+
+	export const metadata: PostFrontmatter;
+	const component: Component;
+	export default component;
 }
 
 export {};

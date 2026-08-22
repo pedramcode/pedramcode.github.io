@@ -12,7 +12,8 @@
 		{ number: '01', label: 'Home', href: '/' },
 		{ number: '02', label: 'Skills', href: '/skills' },
 		{ number: '03', label: 'Experience', href: '/experience' },
-		{ number: '04', label: 'Contact', href: '/contact' }
+		{ number: '04', label: 'Blog', href: '/blog' },
+		{ number: '05', label: 'Contact', href: '/contact' }
 	];
 
 	/**
@@ -26,6 +27,10 @@
 
 		if (href === '/') {
 			return pathname === '/';
+		}
+
+		if (href === '/blog') {
+			return pathname === '/blog' || pathname.startsWith('/blog/');
 		}
 
 		// Remove hash because hashes do not represent a different route.

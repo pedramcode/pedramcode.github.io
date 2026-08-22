@@ -1,3 +1,33 @@
-# allow crawling everything by default
+# robots.txt — https://pedramcode.github.io/
+# Pedram Dehghanpour · Software Engineer & Architect
+#
+# Public portfolio and blog. All published pages are welcome to be indexed.
+
+# ─── All crawlers ───────────────────────────────────────────────────────────
+
 User-agent: *
-Disallow:
+Allow: /
+
+# SvelteKit client assets — not useful in search results
+Disallow: /_app/
+
+# ─── Google ─────────────────────────────────────────────────────────────────
+
+User-agent: Googlebot
+Allow: /
+Disallow: /_app/
+
+User-agent: Googlebot-Image
+Allow: /
+
+# ─── Bing ───────────────────────────────────────────────────────────────────
+
+User-agent: Bingbot
+Allow: /
+Disallow: /_app/
+
+# ─── Discovery ──────────────────────────────────────────────────────────────
+
+Sitemap: https://pedramcode.github.io/sitemap.xml
+
+# RSS feed (for crawlers that support it): https://pedramcode.github.io/feed.xml
