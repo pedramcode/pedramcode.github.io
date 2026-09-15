@@ -14,6 +14,32 @@
 
 	const experiences: Experience[] = [
 		{
+			role: 'Lead Consultant',
+			company: 'Gali Gasht',
+			location: 'Isfahan, Iran',
+			start: 'Feb 2026',
+			end: 'NOW',
+			duration: '7 mos',
+			type: 'Leadership',
+			description:
+				'Lead Consultant responsible for spearheading technical transformation projects and consulting to align technology initiatives with business growth objectives.',
+			highlights: [
+				"Led technology transformation initiatives, modernizing legacy systems and driving adoption of cutting-edge tech stacks.",
+				"Directed cross-functional project teams, ensuring on-time delivery of complex technical solutions.",
+				"Advised clients on technology strategy, aligning tech investments with business growth objectives.",
+				"Consulted on business growth strategies, identifying opportunities to leverage technology for revenue expansion.",
+				"Architected scalable tech stack solutions tailored to client needs and industry best practices.",
+				"Managed stakeholder relationships, translating technical concepts into actionable business insights.",
+				"Drove digital transformation roadmaps from assessment through implementation and adoption.",
+				"Mentored junior consultants and team members on technical and consulting best practices.",
+				"Identified process improvements and automation opportunities to increase operational efficiency.",
+				"Collaborated with C-level executives to shape long-term technology and growth strategies.",
+				"Delivered measurable business impact through technology-driven solutions and strategic consulting.",
+				"Oversaw project lifecycles including scoping, resource planning, execution, and post-delivery support."
+			],
+			technologies: ['System Architecture', 'LLM', 'Javascript', 'Python', 'Julia', 'DevOps', 'Agentic Systems', 'Monitoring']
+		},
+		{
 			role: 'Chief Technical Officer',
 			company: 'Entekhab',
 			location: 'Isfahan, Iran',
